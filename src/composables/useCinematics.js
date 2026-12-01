@@ -58,8 +58,8 @@ export function useCinematics(root, cover, opened, opening) {
         const galleryItems = root.value.querySelectorAll('[data-gallery-item]')
         if (galleryItems.length) {
           gsap.from(galleryItems, {
-            opacity: 0, y: 18, duration: .75, stagger: .09, clearProps: 'opacity,transform',
-            scrollTrigger: { trigger: '.gallery-grid', start: 'top 88%', once: true },
+            opacity: 0, y: 8, duration: .24, stagger: { amount: .16 }, ease: 'power2.out', clearProps: 'opacity,transform',
+            scrollTrigger: { trigger: '.gallery-grid', start: 'top 96%', once: true },
           })
         }
         gsap.from('.formal-frame', {

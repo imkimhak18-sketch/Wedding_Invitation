@@ -1,7 +1,7 @@
 <script setup>
 import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 import gsap from 'gsap'
-import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-vue-next'
+import { ChevronLeft, ChevronRight, X } from 'lucide-vue-next'
 import { gallery } from '../gallery.js'
 import { copy } from '../wedding.js'
 import EditorialPhoto from './EditorialPhoto.vue'
@@ -23,8 +23,8 @@ watch(group, async () => {
   await nextTick()
   motion?.kill()
   if (grid.value && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    motion = gsap.fromTo(grid.value.children, { opacity: 0, y: 12 },
-      { opacity: 1, y: 0, stagger: .075, duration: .65, clearProps: 'opacity,transform' })
+    motion = gsap.fromTo(grid.value.children, { opacity: 0, y: 6 },
+      { opacity: 1, y: 0, stagger: { amount: .12 }, duration: .22, ease: 'power2.out', clearProps: 'opacity,transform' })
   }
 })
 
@@ -69,7 +69,6 @@ function swipe(event) {
       <button v-for="(photo, position) in visible" :key="photo.path" class="gallery-image" data-gallery-item
         type="button" :aria-label="photo.alt[lang]" @click="view(position)">
         <EditorialPhoto :photo="photo" :lang="lang" sizes="(max-width: 640px) 45vw, 31vw" />
-        <ZoomIn aria-hidden="true" :size="20" />
       </button>
     </div>
     <div v-else class="gallery-empty" :data-group="group" role="status">

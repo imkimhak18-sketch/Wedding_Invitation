@@ -14,6 +14,8 @@ npm run build
 
 The static build is written to `dist/`. Vite's `--base` option supports subdirectory hosting.
 
+Set `SITE_URL` to the full public invitation URL when building for production so messaging apps receive an absolute URL for the link preview image. Netlify, Vercel, and Cloudflare Pages can supply a deployment URL automatically. For subdirectory hosting, include the directory in `SITE_URL` and use the matching Vite base.
+
 ## Guest invitations
 
 Add a URL-encoded `guest` query parameter to show a guest's name on the cover, for example `?guest=Dara%20and%20family`. The Share button uses the general invitation URL.
