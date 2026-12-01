@@ -168,7 +168,9 @@ function openInvitation(skip = false) {
             <div class="portrait-frame"><EditorialPhoto :photo="photos[role]" :lang="lang" sizes="(max-width: 640px) 42vw, 31vw" data-arch /></div>
             <p class="portrait-role" lang="km">{{ copy[role][0] }}</p>
             <h3 class="portrait-name">
-              <span class="portrait-name-khmer" lang="km">{{ wedding.portraitKhmerNames[role] }}</span>
+              <span class="portrait-name-khmer" lang="km">
+                <img :src="assetUrl('images/names/' + role + '-moul.svg')" :alt="wedding.portraitKhmerNames[role]" />
+              </span>
               <span class="portrait-name-english" lang="en">{{ wedding[role] }}</span>
             </h3>
           </article>
