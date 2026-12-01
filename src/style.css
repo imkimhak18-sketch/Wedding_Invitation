@@ -30,6 +30,7 @@
   color: var(--stone);
   background: var(--dark);
   font-synthesis: none;
+  overscroll-behavior-y: none;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--topbar-height) + 14px);
 }
@@ -71,15 +72,17 @@ h2 { font: 500 clamp(2.65rem, 5.5vw, 5rem)/1.07 var(--english); color: var(--dar
 
 .topbar {
   --gutter: clamp(1rem, 4.4vw, 4.5rem);
-  position: sticky; top: 0; z-index: 12; min-height: calc(66px + var(--safe-top));
+  position: fixed; inset: 0 0 auto; z-index: 12; min-height: calc(66px + var(--safe-top));
   display: flex; justify-content: space-between; align-items: center; gap: 1rem;
   padding-top: var(--safe-top);
   padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
   padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
   color: #fcf3dc;
   background: var(--dark); border-bottom: 1px solid #C9A45C60;
+  transform: translateZ(0);
 }
-.topbar.on-cover { position: fixed; left: 0; right: 0; min-height: calc(44px + var(--safe-top)); border: 0; }
+.topbar.on-cover { min-height: calc(44px + var(--safe-top)); border: 0; }
+.topbar:not(.on-cover) ~ main { padding-top: var(--topbar-height); }
 .brand { white-space: nowrap; font: 600 1.55rem var(--english); color: var(--light-gold); text-decoration: none; }
 .brand i { font-family: "Great Vibes", var(--english); font-size: 1.15rem; }
 .topbar nav { display: flex; gap: clamp(.85rem, 3vw, 2.4rem); align-items: center; font-size: .9rem; }

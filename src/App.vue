@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, onUnmounted, ref, watchEffect } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch, watchEffect } from 'vue'
 import { ArrowDown, CalendarDays, Music2, Pause, Share2, X } from 'lucide-vue-next'
 import { assetUrl, assets, photos } from './gallery.js'
 import { copy, wedding } from './wedding.js'
@@ -48,15 +48,16 @@ const nav = [['formal', 'invitation'], ['schedule', 'schedule'], ['gallery', 'ga
 watchEffect(() => { document.documentElement.lang = khmer.value ? 'km' : 'en' })
 
 let topbarObserver
+function updateTopbarHeight() {
+  document.documentElement.style.setProperty('--topbar-height', `${topbar.value.offsetHeight}px`)
+}
+
+watch(opened, updateTopbarHeight, { flush: 'post' })
 onMounted(() => {
-  const header = topbar.value
-  const updateTopbarHeight = () => {
-    document.documentElement.style.setProperty('--topbar-height', `${header.offsetHeight}px`)
-  }
+  updateTopbarHeight()
   if (typeof ResizeObserver !== 'undefined') {
-    updateTopbarHeight()
     topbarObserver = new ResizeObserver(updateTopbarHeight)
-    topbarObserver.observe(header, { box: 'border-box' })
+    topbarObserver.observe(topbar.value, { box: 'border-box' })
   }
 })
 
