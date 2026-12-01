@@ -371,9 +371,20 @@ h2 { font: 500 clamp(2.65rem, 5.5vw, 5rem)/1.07 var(--english); color: var(--dar
       calc(50% + min(var(--horizontal-crop), var(--rendered-width) * var(--couple-offset-x)))
       calc(50% - min(var(--vertical-crop), var(--rendered-height) * .08));
   }
+  .hero-art.has-photo:has(picture source) {
+    /* The couple is at 45% of the portrait. Preserve its full height at rest. */
+    --portrait-focus: 45%;
+    height: auto;
+    aspect-ratio: 972 / 1581;
+  }
+  .hero-art.has-photo picture:has(source) {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(100% / .9);
+  }
   .hero-art.has-photo picture:has(source) img {
-    --photo-ratio: calc(1080 / 1581);
-    --couple-offset-x: .05;
+    object-position: center;
+    transform-origin: var(--portrait-focus) center;
   }
   .hero:has(.hero-art.has-photo) .names { font-size: clamp(2.05rem, 8.6vw, 4.55rem); }
   .editorial-photo img { object-position: var(--mobile-focus, var(--focus, center)); }
