@@ -139,7 +139,13 @@ h2 { font: 500 clamp(2.65rem, 5.5vw, 5rem)/1.07 var(--english); color: var(--dar
 .crest-frame .lotus { width: 64%; }
 .names { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; column-gap: .2em; row-gap: .13em; }
 .names span { max-width: 100%; overflow-wrap: anywhere; }
-.cover .button { margin-top: .25rem; }
+.cover .button {
+  width: min(100%, 20rem);
+  min-height: 60px;
+  margin-top: .75rem;
+  padding: .8rem 1.25rem;
+  font-size: clamp(1.1rem, 4vw, 1.3rem);
+}
 .skip-opening { min-height: 44px; padding: 0 .65rem; color: var(--champagne); text-decoration: underline; text-underline-offset: .23em; font-size: .9rem; }
 .guest-name { color: var(--champagne); max-width: 34rem; overflow-wrap: anywhere; }
 .guest-name bdi { font-weight: 700; }

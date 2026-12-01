@@ -116,7 +116,7 @@ function openInvitation(skip = false) {
       </div>
     </header>
 
-    <div v-if="!opened" ref="cover" class="cover">
+    <div v-if="!opened" ref="cover" class="cover" @click="openInvitation()">
       <div class="door door-left" aria-hidden="true"></div>
       <div class="door door-right" aria-hidden="true"></div>
       <div class="cover-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -130,8 +130,8 @@ function openInvitation(skip = false) {
         <Ornament flourish />
         <p class="date-line">{{ t('when') }}</p>
         <p v-if="guest" class="guest-name">{{ t('guest') }} <bdi>{{ guest }}</bdi></p>
-        <button class="button outline" type="button" :disabled="opening" @click="openInvitation()">{{ t('open') }}</button>
-        <button class="skip-opening" type="button" @click="openInvitation(true)">{{ t('skip') }}</button>
+        <button class="button outline" type="button" :disabled="opening" @click.stop="openInvitation()">{{ t('open') }}</button>
+        <button class="skip-opening" type="button" @click.stop="openInvitation(true)">{{ t('skip') }}</button>
       </div>
     </div>
 
