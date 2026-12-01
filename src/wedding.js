@@ -8,6 +8,7 @@ export const wedding = {
   originalMap: '',
   contacts: [],
   nameKhmer: { groom: '', bride: '' },
+  portraitKhmerNames: { groom: 'អុឹម​ គឹមហុង', bride: 'ញឹម​ សៀវមុី' },
   receptionTime: ['៥:០០ ល្ងាច', '5:00 PM'],
   schedule: [
     {

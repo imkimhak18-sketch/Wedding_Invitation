@@ -36,7 +36,7 @@ export function useCinematics(root, cover, opened, opening) {
       media = gsap.matchMedia(root.value)
       media.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.from('.hero-content > *', { opacity: 0, y: 14, duration: 1.05, stagger: .12, ease: 'power2.out', clearProps: 'opacity,transform' })
-        gsap.fromTo('.hero .editorial-photo', { scale: 1 }, { scale: 1.06, duration: 6, ease: 'power1.out', clearProps: 'transform' })
+        gsap.fromTo('.hero-art.has-photo img, .hero-art:not(.has-photo)', { scale: 1 }, { scale: 1.06, duration: 6, ease: 'power1.out', clearProps: 'transform' })
         for (const element of root.value.querySelectorAll('[data-reveal]')) {
           gsap.from(element, {
             opacity: 0, y: 24, duration: .85, ease: 'power2.out', clearProps: 'opacity,transform',

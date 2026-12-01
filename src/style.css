@@ -176,6 +176,19 @@ h2 { font: 500 clamp(2.65rem, 5.5vw, 5rem)/1.07 var(--english); color: var(--dar
 .hero-art.has-photo {
   position: relative; inset: auto; z-index: auto; width: 100%;
   height: clamp(20rem, 68svh, 60rem);
+  min-height: 30vw;
+  container-type: size;
+}
+.hero-art.has-photo img {
+  --photo-ratio: 1.5;
+  --couple-offset-x: .01;
+  /* Translate from the image midpoint to the couple's midpoint at cover scale. */
+  --rendered-width: max(100cqw, calc(100cqh * var(--photo-ratio)));
+  --rendered-height: max(100cqh, calc(100cqw / var(--photo-ratio)));
+  object-position:
+    calc(50% + var(--rendered-width) * var(--couple-offset-x))
+    calc(50% - var(--rendered-height) * .08);
+  transform-origin: center;
 }
 .hero:has(.hero-art.has-photo)::after { content: none; }
 .hero:has(.hero-art.has-photo) .hero-content {
@@ -194,14 +207,38 @@ h2 { font: 500 clamp(2.65rem, 5.5vw, 5rem)/1.07 var(--english); color: var(--dar
 .formal-content { max-width: 34rem; padding-inline: .65rem; }
 .formal-content > * + * { margin-top: .75rem; }
 .formal-names { color: var(--dark); font-size: clamp(2.35rem, 6vw, 4.45rem); line-height: 1.1; }
-.formal-photo { width: min(100%, 21rem); aspect-ratio: 4 / 5; border-radius: 48% 48% 0 0 / 30% 30% 0 0; }
+.formal-photo {
+  display: block;
+  width: min(100%, 22.5rem);
+  aspect-ratio: 1000 / 1499;
+  border-radius: 48% 48% 0 0 / 30% 30% 0 0;
+}
+.formal-photo img { object-fit: cover; object-position: center 20%; }
+
+@media (min-width: 800px) {
+  .formal { display: grid; grid-template-columns: minmax(0, 34rem) minmax(0, 30rem); }
+  .formal-photo { width: 100%; }
+}
 .portrait-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.85rem, 5vw, 5.5rem); max-width: 50rem; margin: auto; text-align: center; }
 .portrait-frame { padding: clamp(4px, .85vw, 10px); border: 1px solid var(--gold); background: #f4ead7; border-radius: 50% 50% 0 0 / 34% 34% 0 0; overflow: hidden; }
 .portrait-frame .editorial-photo { aspect-ratio: 2 / 2.75; border-radius: 50% 50% 0 0 / 34% 34% 0 0; }
 .portrait-grid article:nth-child(2) { --photo-ground: #734337; }
-.portrait-role { margin: 1rem 0 .25rem; color: #77552a; }
-.is-khmer .portrait-role { font-family: Taprom, var(--khmer); font-size: 1.2rem; }
-.portrait-grid h3 { font-size: clamp(1.8rem, 6vw, 4rem); line-height: 1.2; color: var(--dark); overflow-wrap: anywhere; }
+.portrait-role {
+  margin: 1rem 0 .25rem;
+  color: #77552a;
+  font: 400 clamp(1rem, 2.8vw, 1.2rem)/1.8 Taprom, var(--khmer);
+}
+.portrait-name {
+  display: grid;
+  gap: .15rem;
+  color: var(--dark);
+}
+.portrait-name-khmer {
+  font: 400 clamp(.9rem, 3.3vw, 1.95rem)/1.95 Moul, "Noto Serif Khmer", serif;
+}
+.portrait-name-english {
+  font: 400 clamp(.875rem, 3.05vw, 1.8rem)/1.45 "Great Vibes", var(--english);
+}
 .cinematic { min-height: clamp(27rem, 61vw, 45rem); position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: center; justify-items: center; color: var(--ivory); text-align: center; }
 .cinematic::after { background: linear-gradient(0deg, #241315bb, #260e125e 56%, #160f1920); }
 .cinematic-content { width: min(100%, 49rem); display: grid; justify-items: center; gap: 1rem; padding: 3rem 1rem; }
@@ -295,7 +332,11 @@ h2 { font: 500 clamp(2.65rem, 5.5vw, 5rem)/1.07 var(--english); color: var(--dar
   .topbar nav a { display: inline-grid; align-items: center; min-height: 42px; }
 }
 @media (max-width: 640px) {
-  .hero-art.has-photo { height: clamp(21rem, 60svh, 32rem); }
+  .hero-art.has-photo { height: clamp(21rem, 60svh, 32rem); min-height: 65vw; }
+  .hero-art.has-photo picture:has(source) img {
+    --photo-ratio: .683;
+    --couple-offset-x: .05;
+  }
   .hero:has(.hero-art.has-photo) .names { font-size: clamp(2.05rem, 8.6vw, 4.55rem); }
   .editorial-photo img { object-position: var(--mobile-focus, var(--focus, center)); }
   .gallery-grid { columns: 2; gap: .55rem; }

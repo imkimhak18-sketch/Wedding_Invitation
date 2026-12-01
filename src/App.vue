@@ -158,16 +158,19 @@ function openInvitation(skip = false) {
           <p class="date-line">{{ t('days') }}</p>
           <Ornament flourish />
         </div>
-        <EditorialPhoto v-if="photos.formal.available" class="formal-photo" :photo="photos.formal" :lang="lang" sizes="(max-width: 740px) 80vw, 32vw" data-arch />
+        <EditorialPhoto v-if="photos.formal.available" class="formal-photo" :photo="photos.formal" :lang="lang" sizes="(max-width: 420px) calc(100vw - 3.8rem), (max-width: 799px) 22.5rem, min(44vw - 1.5rem, 30rem)" data-arch />
       </section>
 
       <section id="couple" class="section couple">
         <div class="section-heading" data-reveal><Ornament flourish /><h2>{{ t('couple') }}</h2></div>
         <div class="portrait-grid">
-          <article v-for="(role, position) in ['groom', 'bride']" :key="role" data-reveal>
+          <article v-for="role in ['groom', 'bride']" :key="role" data-reveal>
             <div class="portrait-frame"><EditorialPhoto :photo="photos[role]" :lang="lang" sizes="(max-width: 640px) 42vw, 31vw" data-arch /></div>
-            <p class="portrait-role">{{ t(role) }}</p>
-            <h3 class="display">{{ names[position] }}</h3>
+            <p class="portrait-role" lang="km">{{ copy[role][0] }}</p>
+            <h3 class="portrait-name">
+              <span class="portrait-name-khmer" lang="km">{{ wedding.portraitKhmerNames[role] }}</span>
+              <span class="portrait-name-english" lang="en">{{ wedding[role] }}</span>
+            </h3>
           </article>
         </div>
       </section>
