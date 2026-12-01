@@ -3,6 +3,7 @@ import { computed, onMounted, onUnmounted, ref, watch, watchEffect } from 'vue'
 import { ArrowDown, CalendarDays, Music2, Pause, Share2, X } from 'lucide-vue-next'
 import { assetUrl, assets, photos } from './gallery.js'
 import { copy, wedding } from './wedding.js'
+import { useBackgroundMusic } from './composables/useBackgroundMusic.js'
 import { useCinematics } from './composables/useCinematics.js'
 import { useCountdown } from './composables/useCountdown.js'
 import EditorialPhoto from './components/EditorialPhoto.vue'
@@ -19,8 +20,8 @@ const opened = ref(false)
 const opening = ref(false)
 const khmer = ref(true)
 const lang = computed(() => khmer.value ? 0 : 1)
-const playing = ref(false)
 const feedback = ref('')
+const { playing, playMusic, toggleMusic, syncPlayback, reportMusicError } = useBackgroundMusic(audio, feedback)
 const songFiles = import.meta.glob('./music/beautiful-in-white-shane-filan.mp3', {
   eager: true, import: 'default', query: '?url',
 })
@@ -29,6 +30,8 @@ const musicSource = songFiles['./music/beautiful-in-white-shane-filan.mp3']
 const invitationUrl = new URL(window.location.href)
 invitationUrl.hash = ''
 const guest = invitationUrl.searchParams.get('guest')?.trim().slice(0, 100)
+const showTelegramCover = invitationUrl.searchParams.get('telegramFix') !== '0'
+invitationUrl.searchParams.delete('telegramFix')
 invitationUrl.searchParams.delete('guest')
 const pageUrl = invitationUrl.href
 const t = key => copy[key][lang.value]
@@ -84,15 +87,6 @@ async function share() {
   }
 }
 
-async function playMusic() {
-  feedback.value = ''
-  try {
-    await audio.value.play()
-  } catch {
-    feedback.value = 'musicError'
-  }
-}
-
 function openInvitation(skip = false) {
   if (!opened.value && !opening.value && audio.value) {
     // Start playback during the tap, before the opening animation finishes.
@@ -101,14 +95,11 @@ function openInvitation(skip = false) {
   return open(skip)
 }
 
-function toggleMusic() {
-  if (audio.value.paused) return playMusic()
-  audio.value.pause()
-}
 </script>
 
 <template>
   <div ref="root" class="wedding" :class="{ 'is-khmer': khmer }">
+    <div v-if="showTelegramCover" class="telegram-top-cover" aria-hidden="true"></div>
     <header ref="topbar" class="topbar" :class="{ 'on-cover': !opened }">
       <a v-if="opened" class="brand" href="#hero" aria-label="Kimhong & Seavmey">K <i>&amp;</i> S</a>
       <span v-else class="brand" aria-hidden="true">K <i>&amp;</i> S</span>
@@ -238,7 +229,8 @@ function toggleMusic() {
       </section>
     </main>
     <audio v-if="musicSource" ref="audio" :src="musicSource" preload="none" loop
-      @play="playing = true" @pause="playing = false" @error="feedback = 'musicError'"></audio>
+      @play="syncPlayback" @playing="syncPlayback" @pause="syncPlayback" @ended="syncPlayback"
+      @error="reportMusicError"></audio>
     <p v-if="feedback" class="feedback" role="status">{{ t(feedback) }} <button type="button" :aria-label="t('close')" @click="feedback = ''"><X :size="16" /></button></p>
     <dialog ref="shareDialog" class="share-dialog" :aria-label="t('share')">
       <form method="dialog"><button class="icon-button" :aria-label="t('close')"><X /></button></form>
