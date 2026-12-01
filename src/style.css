@@ -358,9 +358,21 @@ h2 { font: 500 clamp(2.65rem, 5.5vw, 5rem)/1.07 var(--english); color: var(--dar
   .topbar nav a { display: inline-grid; align-items: center; min-height: 42px; }
 }
 @media (max-width: 640px) {
-  .hero-art.has-photo { height: clamp(21rem, 60svh, 32rem); min-height: 65vw; }
+  .hero-art.has-photo {
+    height: clamp(21rem, 60svh, 32rem);
+    min-height: 65vw;
+    min-width: 0;
+  }
+  .hero-art.has-photo img {
+    /* Shift the focal point only within the crop available on each axis. */
+    --horizontal-crop: calc((var(--rendered-width) - 100cqw) / 2);
+    --vertical-crop: calc((var(--rendered-height) - 100cqh) / 2);
+    object-position:
+      calc(50% + min(var(--horizontal-crop), var(--rendered-width) * var(--couple-offset-x)))
+      calc(50% - min(var(--vertical-crop), var(--rendered-height) * .08));
+  }
   .hero-art.has-photo picture:has(source) img {
-    --photo-ratio: .683;
+    --photo-ratio: calc(1080 / 1581);
     --couple-offset-x: .05;
   }
   .hero:has(.hero-art.has-photo) .names { font-size: clamp(2.05rem, 8.6vw, 4.55rem); }
