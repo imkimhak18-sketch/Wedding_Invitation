@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watchEffect } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watchEffect } from 'vue'
 import { ArrowDown, CalendarDays, Music2, Pause, Share2, X } from 'lucide-vue-next'
 import { assetUrl, assets, photos } from './gallery.js'
 import { copy, wedding } from './wedding.js'
@@ -11,6 +11,7 @@ import PhotoGallery from './components/PhotoGallery.vue'
 import VenueMapSection from './components/VenueMapSection.vue'
 
 const root = ref(null)
+const topbar = ref(null)
 const cover = ref(null)
 const audio = ref(null)
 const shareDialog = ref(null)
@@ -20,6 +21,11 @@ const khmer = ref(true)
 const lang = computed(() => khmer.value ? 0 : 1)
 const playing = ref(false)
 const feedback = ref('')
+const songFiles = import.meta.glob('./music/beautiful-in-white-shane-filan.mp3', {
+  eager: true, import: 'default', query: '?url',
+})
+const musicSource = songFiles['./music/beautiful-in-white-shane-filan.mp3']
+  || (assets.music ? assetUrl(assets.music) : '')
 const invitationUrl = new URL(window.location.href)
 invitationUrl.hash = ''
 const guest = invitationUrl.searchParams.get('guest')?.trim().slice(0, 100)
@@ -41,6 +47,24 @@ const eventDate = (day, time) => `${day}T${time}:00+07:00`
 const nav = [['formal', 'invitation'], ['schedule', 'schedule'], ['gallery', 'gallery'], ['venue', 'venue']]
 watchEffect(() => { document.documentElement.lang = khmer.value ? 'km' : 'en' })
 
+let topbarObserver
+onMounted(() => {
+  const header = topbar.value
+  const updateTopbarHeight = () => {
+    document.documentElement.style.setProperty('--topbar-height', `${header.offsetHeight}px`)
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    updateTopbarHeight()
+    topbarObserver = new ResizeObserver(updateTopbarHeight)
+    topbarObserver.observe(header, { box: 'border-box' })
+  }
+})
+
+onUnmounted(() => {
+  topbarObserver?.disconnect()
+  document.documentElement.style.removeProperty('--topbar-height')
+})
+
 async function share() {
   feedback.value = ''
   try {
@@ -59,30 +83,39 @@ async function share() {
   }
 }
 
-async function toggleMusic() {
+async function playMusic() {
   feedback.value = ''
-  if (!audio.value.paused) {
-    audio.value.pause()
-    return
-  }
   try {
     await audio.value.play()
   } catch {
     feedback.value = 'musicError'
   }
 }
+
+function openInvitation(skip = false) {
+  if (!opened.value && !opening.value && audio.value) {
+    // Start playback during the tap, before the opening animation finishes.
+    void playMusic()
+  }
+  return open(skip)
+}
+
+function toggleMusic() {
+  if (audio.value.paused) return playMusic()
+  audio.value.pause()
+}
 </script>
 
 <template>
   <div ref="root" class="wedding" :class="{ 'is-khmer': khmer }">
-    <header class="topbar" :class="{ 'on-cover': !opened }">
+    <header ref="topbar" class="topbar" :class="{ 'on-cover': !opened }">
       <a v-if="opened" class="brand" href="#hero" aria-label="Kimhong & Seavmey">K <i>&amp;</i> S</a>
       <span v-else class="brand" aria-hidden="true">K <i>&amp;</i> S</span>
       <nav v-if="opened" :aria-label="t('menu')">
         <a v-for="[id, key] in nav" :key="id" :href="'#' + id">{{ t(key) }}</a>
       </nav>
       <div class="controls">
-        <button v-if="opened && assets.music" class="icon-button" type="button" :aria-label="t(playing ? 'pause' : 'play')"
+        <button v-if="opened && musicSource" class="icon-button" type="button" :aria-label="t(playing ? 'pause' : 'play')"
           :aria-pressed="playing" @click="toggleMusic"><Pause v-if="playing" :size="17" /><Music2 v-else :size="17" /></button>
         <button v-if="opened" class="icon-button" type="button" :aria-label="t('share')" @click="share"><Share2 :size="17" /></button>
         <button class="language" type="button" :aria-label="khmer ? 'Switch to English' : 'ប្ដូរទៅភាសាខ្មែរ'" @click="khmer = !khmer">
@@ -105,8 +138,8 @@ async function toggleMusic() {
         <Ornament flourish />
         <p class="date-line">{{ t('when') }}</p>
         <p v-if="guest" class="guest-name">{{ t('guest') }} <bdi>{{ guest }}</bdi></p>
-        <button class="button outline" type="button" :disabled="opening" @click="open()">{{ t('open') }}</button>
-        <button class="skip-opening" type="button" @click="open(true)">{{ t('skip') }}</button>
+        <button class="button outline" type="button" :disabled="opening" @click="openInvitation()">{{ t('open') }}</button>
+        <button class="skip-opening" type="button" @click="openInvitation(true)">{{ t('skip') }}</button>
       </div>
     </div>
 
@@ -203,7 +236,7 @@ async function toggleMusic() {
         </div>
       </section>
     </main>
-    <audio v-if="assets.music" ref="audio" :src="assetUrl(assets.music)" preload="none" loop
+    <audio v-if="musicSource" ref="audio" :src="musicSource" preload="none" loop
       @play="playing = true" @pause="playing = false" @error="feedback = 'musicError'"></audio>
     <p v-if="feedback" class="feedback" role="status">{{ t(feedback) }} <button type="button" :aria-label="t('close')" @click="feedback = ''"><X :size="16" /></button></p>
     <dialog ref="shareDialog" class="share-dialog" :aria-label="t('share')">

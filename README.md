@@ -25,6 +25,6 @@ Edit Khmer ceremony wording and times in `src/wedding.js`. After comparing the t
 - Keep original invitation scans in `reference-assets/invitation/` and original photographs in `reference-assets/pre-wedding-originals/`. These directories are outside the static build.
 - Add an approved web-ready crest to `public/images/logo/` and set `assets.crest` in `src/gallery.js`. The site has a monogram for use until the original crest is available.
 - Decorative SVGs live in `public/images/decorations/`. Couple portraits live in `public/images/couple/`. Optimized gallery photographs live in the `traditional`, `romantic`, and `lifestyle` folders under `public/images/`.
-- Add approved music to `public/music/` and set `assets.music` in `src/gallery.js` to show the play control.
+- Save the approved recording of Shane Filan’s “Beautiful in White” as `src/music/beautiful-in-white-shane-filan.mp3` before building. The opening tap starts the track, and the navbar button pauses or resumes it. A different approved track can be placed in `public/music/` and configured through `assets.music` in `src/gallery.js`.
 - Put the approved original venue map in `public/images/location/` and set `wedding.originalMap` to its path relative to `public/`.
 - After confirming the exact school pin in Google Maps, use **Share → Embed a map** and set `wedding.mapEmbed` to the iframe's `src`. The existing `wedding.map` link is used for the Google Maps button.
